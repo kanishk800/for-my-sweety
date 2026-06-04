@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babu 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: linear-gradient(135deg, #fff0f5 0%, #ffe0ec 50%, #ffd6e7 100%); min-height: 100vh; font-family: 'Nunito', sans-serif; overflow-x: hidden; }
+    .screen { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; text-align: center; position: relative; z-index: 10; }
+    .screen.active { display: flex; }
+    .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .heart-float { position: absolute; font-size: 1.5rem; animation: floatUp 4s ease-in infinite; opacity: 0; }
+    @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-120px) rotate(20deg); opacity: 0; } }
+    .main-title { font-family: 'Baloo 2', cursive; font-size: 5rem; font-weight: 800; color: #e91e8c; text-shadow: 3px 3px 0px #ff69b4; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .question-text { font-family: 'Baloo 2', cursive; font-size: 2.2rem; color: #ad1457; margin-bottom: 2rem; }
+    .yes-btn, .continue-btn { background: #e91e8c; color: white; border: none; padding: 0.8rem 2.5rem; border-radius: 50px; cursor: pointer; font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 700; box-shadow: 0 4px 15px rgba(233,30,140,0.4); margin: 10px; transition: 0.3s; }
+    .no-btn { background: white; color: #e91e8c; border: 2px solid #e91e8c; padding: 0.8rem 2.5rem; border-radius: 50px; cursor: pointer; font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 700; margin: 10px; transition: 0.3s; }
+    .yes-btn:hover, .continue-btn:hover { transform: scale(1.05); }
+    .no-btn:hover { transform: scale(1.05); }
+    .happy-text { background: white; padding: 2rem; border-radius: 25px; border: 2px solid #f48fb1; max-width: 550px; color: #c2185b; margin-top: 1rem; line-height: 1.6; font-size: 1.2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+    
+    /* Instagram Floating Button Style */
+    .insta-link { display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; text-decoration: none; padding: 10px 24px; border-radius: 30px; font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 700; box-shadow: 0 4px 15px rgba(220,39,67,0.4); transition: 0.3s; }
+    .insta-link:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(220,39,67,0.6); }
+    .insta-icon { width: 24px; height: 24px; fill: white; }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="hearts"></div>
+
+<div id="s0" class="screen active">
+    <div class="main-title">Babu 🥺</div>
+    <button class="continue-btn" onclick="startApp()">START</button>
+</div>
+
+<div id="s1" class="screen">
+    <div class="main-title">Babu...</div>
+    <button class="continue-btn" onclick="toStage2()">Aage dekho ➡️</button>
+</div>
+
+<div id="s2" class="screen">
+    <p class="question-text">Babu... tu mujhse pyaar karti hai ya nhii? 🥺</p>
+    <div>
+        <button class="yes-btn" onclick="handleStage2Yes()">Haan 💖</button>
+        <button class="no-btn" onclick="handleStage2No()">Nahi 😐</button>
+    </div>
+</div>
+
+<div id="s3" class="screen">
+    <p class="question-text">Babu maan jao na please... 🙏</p>
+    <div>
+        <button class="yes-btn" onclick="handleStage3TheekHai()">Theek hai 💖</button>
+        <button class="no-btn" onclick="handleStage3Nahi()">Nahi 😤</button>
+    </div>
+</div>
+
+<div id="s4" class="screen">
+    <div class="main-title" style="font-size: 3rem;">I Love You Babu! ❤️</div>
+    <div class="happy-text">
+        ARRE BABU!! Dekh liya na?! Mera dil pehle se jaanta tha tu haan bolegi! Main toh kehta tha na — 'babu babu' — aur tu sun nahi rahi thi! Ab aa ja mere paas, tera haath thamne ke liye main taiyaar hun! Joot nahi marunga, chaat nahi marunga — bas pyaar karunga! Tu meri baby, main tera superstar! 😂🎉
+    </div>
+    
+    <a class="insta-link" href="https://instagram.com/balwanii_karan" target="_blank">
+        <svg class="insta-icon" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        @balwanii_karan
+    </a>
+</div>
+
+<audio id="audBabu" src="babubabubabu.mp3" loop preload="auto"></audio>
+<audio id="audPyar" src="tumujhsepyaar.mp3" loop preload="auto"></audio>
+<audio id="audLaugh" src="laugh.mp3" preload="auto"></audio>
+<audio id="audMaanJao" src="babumaanjao.mp3" preload="auto"></audio>
+<audio id="audSmart" src="smart.mp3" preload="auto"></audio>
+<audio id="audKarloBaat" src="krlonabaat.mp3" preload="auto"></audio>
+
+<script>
+const audios = {
+    babu: document.getElementById('audBabu'),
+    pyar: document.getElementById('audPyar'),
+    laugh: document.getElementById('audLaugh'),
+    maanjao: document.getElementById('audMaanJao'),
+    smart: document.getElementById('audSmart'),
+    karlo: document.getElementById('audKarloBaat')
+};
+
+function hideAll() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+}
+
+function stopAll() {
+    Object.values(audios).forEach(a => {
+        if (a) {
+            a.pause();
+            a.currentTime = 0;
+        }
+    });
+}
+
+function startApp() {
+    hideAll();
+    document.getElementById('s1').classList.add('active'); 
+    stopAll();
+    audios.babu.play().catch(e => console.log("Audio play gesture bypass"));
+}
+
+function toStage2() {
+    hideAll();
+    document.getElementById('s2').classList.add('active');
+    stopAll();
+    audios.pyar.play().catch(e => console.log("Audio play gesture bypass"));
+}
+
+function handleStage2Yes() {
+    hideAll();
+    document.getElementById('s4').classList.add('active');
+    stopAll();
+    audios.laugh.play().catch(e => console.log("Audio play gesture bypass"));
+}
+
+function handleStage2No() {
+    hideAll();
+    document.getElementById('s3').classList.add('active');
+    stopAll();
+    audios.maanjao.play().catch(e => console.log("Audio play gesture bypass"));
+}
+
+function handleStage3TheekHai() {
+    hideAll();
+    document.getElementById('s4').classList.add('active');
+    stopAll();
+    audios.smart.play().catch(e => console.log("Audio play gesture bypass"));
+}
+
+function handleStage3Nahi() {
+    audios.karlo.currentTime = 0;
+    audios.karlo.play().catch(e => console.log("Audio play gesture bypass"));
+    
+    hideAll();
+    document.getElementById('s4').classList.add('active');
+}
+
+setInterval(() => {
+    const h = document.createElement('div');
+    h.classList.add('heart-float');
+    h.innerHTML = '❤️';
+    h.style.left = Math.random() * 100 + 'vw';
+    document.getElementById('hearts').appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+}, 500);
+</script>
+
+</body>
+</html>
